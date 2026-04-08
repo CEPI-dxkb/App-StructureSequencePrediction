@@ -1,0 +1,131 @@
+{
+  "id": "StructureSequencePrediction",
+  "script": "App-StructureSequencePrediction",
+  "label": "StructureSequencePrediction",
+  "description": "Predicts possible backbone sequences given a structure using a ProteinMPNN",
+  "parameters": [
+    {
+      "id": "output_path",
+      "label": "Output Folder",
+      "required": 1,
+      "default": null,
+      "desc": "Path to which the output will be written. Defaults to the directory containing the input data.",
+      "type": "folder"
+    },
+    {
+      "id": "output_file",
+      "label": "File Basename",
+      "required": 1,
+      "default": null,
+      "desc": "Basename for the generated output files. Defaults to the basename of the input data.",
+      "type": "wsid"
+    },
+    {
+      "id": "pdb",
+      "label": "Path to PDB",
+      "required": 0,
+      "default": null,
+      "desc": "Path to a single PDB to be designed",
+      "type": "wsid"
+    },
+    {
+      "id": "pdb_id",
+      "label": "PDB ID from PDB Bank",
+      "required": 0,
+      "default": null,
+      "desc": "PDB ID from PDB Bank",
+      "type": "string"
+    },
+    {
+      "id": "pdb_path_chains",
+      "label": "chains",
+      "required": 0,
+      "default": "",
+      "desc": "Define which chains need to be designed for a single PDB",
+      "type": "string"
+    },
+    {
+      "id": "ca_only",
+      "label": "CA Only",
+      "required": 0,
+      "default": false,
+      "desc": "Parse CA-only structures and use CA-only models (default: false)",
+      "type": "bool"
+    },
+    {
+      "id": "model_name",
+      "label": "model name",
+      "required": 1,
+      "default": "v_48_020",
+      "desc": "ProteinMPNN model name: v_48_002, v_48_010, v_48_020, v_48_030; v_48_010=version with 48 edges 0.10A noise",
+      "type": "enum",
+      "enum": [
+        "v_48_002",
+        "v_48_010",
+        "v_48_020",
+        "v_48_030"
+      ]
+    },
+    {
+      "id": "use_soluble_model",
+      "label": "Use soluable model",
+      "required": 0,
+      "default": false,
+      "desc": "Flag to load ProteinMPNN weights trained on soluble proteins only.",
+      "type": "bool"
+    },
+    {
+      "id": "backbone_noise",
+      "label": "backbone noise",
+      "required": 0,
+      "default": 0.00,
+      "desc": "Standard deviation of Gaussian noise to add to backbone atoms",
+      "type": "float"
+    },
+    {
+      "id": "num_seq_per_target",
+      "label": "number of sequences per target",
+      "required": 0,
+      "default": 1,
+      "desc": "Number of sequences to generate per target",
+      "type": "int"
+    },
+    {
+      "id": "batch_size",
+      "label": "batch size",
+      "required": 0,
+      "default": 1,
+      "desc": "Batch size; can set higher for titan, quadro GPUs, reduce this if running out of GPU memory",
+      "type": "int"
+    },
+    {
+      "id": "sampling_temp",
+      "label": "sampling temperature",
+      "required": 0,
+      "default": 0.1,
+      "desc": "A string of temperatures, 0.2 0.25 0.5. Sampling temperature for amino acids. Suggested values 0.1, 0.15, 0.2, 0.25, 0.3. Higher values will lead to more diversity.",
+      "type": "float"
+    },
+    {
+      "id": "omit_AAs",
+      "label": "omit amino acids",
+      "required": 0,
+      "default": "X",
+      "desc": "Specify which amino acids should be omitted in the generated sequence, e.g. 'AC' would omit alanine and cystine.",
+      "type": "string"
+    },
+    {
+      "id": "pssm_multi",
+      "label": "PSSM multi",
+      "required": 0,
+      "default": 0.0,
+      "desc": "A value between [0.0, 1.0], 0.0 means do not use pssm, 1.0 ignore MPNN predictions",
+      "type": "float"
+    },
+    {
+      "id": "_tmpdir",
+      "required": 0,
+      "default": null
+    }
+  ]
+}
