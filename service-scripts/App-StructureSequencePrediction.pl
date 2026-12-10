@@ -207,9 +207,15 @@ sub seqPred
     # directory
     # else if soluble models, append the location of those models
     # otherwise use the vanilla models
+    # ca_only takes precedence over use_soluble_model: ProteinMPNN ships
+    # no CA-only soluble weights, and the CA-only model cannot load the
+    # full-backbone soluble weights.
     if ( $params->{ca_only} ) {
+        if ( $params->{use_soluble_model} ) {
+            print STDERR "ca_only and use_soluble_model are both set; no CA-only soluble weights exist, so ca_model_weights are used and use_soluble_model is ignored\n";
+        }
         $modLocs = $modLocs . "ca_model_weights";
-    } elsif ( $params->{use_soluable_model} ) {
+    } elsif ( $params->{use_soluble_model} ) {
         $modLocs = $modLocs . "soluble_model_weights";
     } else {
         $modLocs = $modLocs . "vanilla_model_weights";
@@ -249,9 +255,10 @@ sub seqPred
     if ( $params->{ca_only} ) {
         push @cmd, "--ca_only";
     }
-    # if we are doing soluble models, specify it.  
-    if ( $params->{use_soluable_model} ) {
-        push @cmd, "--use_soluable_model";
+    # if we are doing soluble models, specify it (never with ca_only, see
+    # the weight selection above).
+    if ( $params->{use_soluble_model} && !$params->{ca_only} ) {
+        push @cmd, "--use_soluble_model";
     }
 
     # get tthe appropriate location of the python directories and

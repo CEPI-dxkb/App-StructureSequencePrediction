@@ -49,7 +49,7 @@
       "label": "CA Only",
       "required": 0,
       "default": false,
-      "desc": "Parse CA-only structures and use CA-only models (default: false)",
+      "desc": "Parse CA-only structures and use CA-only models (default: false). Takes precedence over use_soluble_model: no CA-only soluble weights exist, so when both are set the CA-only weights are used. CA-only weights exist for v_48_002, v_48_010 and v_48_020 only.",
       "type": "bool"
     },
     {
@@ -68,10 +68,10 @@
     },
     {
       "id": "use_soluble_model",
-      "label": "Use soluable model",
+      "label": "Use soluble model",
       "required": 0,
       "default": false,
-      "desc": "Flag to load ProteinMPNN weights trained on soluble proteins only.",
+      "desc": "Flag to load ProteinMPNN weights trained on soluble proteins only. Ignored when ca_only is set (no CA-only soluble weights exist).",
       "type": "bool"
     },
     {
