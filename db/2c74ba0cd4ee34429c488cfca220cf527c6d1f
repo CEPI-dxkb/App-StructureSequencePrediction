@@ -1,0 +1,25 @@
+service-scripts/App-StructureSequencePrediction.pl
+  s_72acdf1d6c5d4b::t_7a49c022457e71 215
+  s_72acdf1d6c5d4b::t_9a6071df87a96e 211-212
+  s_72acdf1d6c5d4b::t_459b18f5d78bc8 210,214,216,218
+  s_72acdf1d6c5d4b::t_668f64c3a26043 258-261
+app_specs/StructureSequencePrediction.json
+  s_72acdf1d6c5d4b::t_6d2ea6999963af 71,74
+  s_72acdf1d6c5d4b::t_fe710b204479dd 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "db2c74ba0cd4ee34429c488cfca220cf527c6d1f",
+  "prompts": {},
+  "sessions": {
+    "s_72acdf1d6c5d4b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "82298340-820a-413c-b259-5d5c59288b42",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
